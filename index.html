@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ABIGAIL SUPLICKI // PORTFOLIO_ARCHIVE</title>
-  <link rel="stylesheet" href="css/styles.css?v=6">
+  <link rel="stylesheet" href="css/styles.css?v=11">
 </head>
 <body>
 
@@ -70,7 +70,7 @@
         </p>
 
         <div class="hero-actions">
-          <a href="#work" class="btn-brutal-primary">EXPLORE ARCHIVE ➔</a>
+          <a href="projects.html" class="btn-brutal-primary">EXPLORE PROJECTS ➔</a>
           <a href="files/suplickiabigail_resume.pdf" download="SuplickiAbigail_Resume" class="btn-brutal-secondary">DOWNLOAD RESUME [PDF]</a>
         </div>
       </div>
@@ -99,11 +99,31 @@
     <!-- SECTION HEADER -->
     <div class="section-header" id="work">
       <h2 class="section-title">// FEATURED_WORK</h2>
-      <div class="brutalist-badge">INDEX [01-03]</div>
+      <div class="brutalist-badge">INDEX [01-04]</div>
     </div>
 
     <!-- PROJECTS STACK -->
     <div class="projects-stack">
+      <!-- PROJECT: DUNKIN' DRIVE THRU KIOSK -->
+      <div class="koike-shadow-wrap shadow-left">
+        <article class="project-row project-dunkin">
+          <div class="project-info">
+            <span class="project-category">SYS // KIOSK DESIGN</span>
+            <h3 class="project-title">DUNKIN' DRIVE THRU KIOSK</h3>
+            <p class="project-desc">A consumer-oriented touch screen kiosk designed for the Dunkin' drive thru, focused on an accessible, easy-to-use ordering experience from the main menu to customization and checkout.</p>
+            <div class="tag-group">
+              <span class="tag-pill">UI/UX DESIGN</span>
+              <span class="tag-pill">PROTOTYPING</span>
+              <span class="tag-pill">FIGMA</span>
+            </div>
+            <a href="dunkincasestudy.html" class="btn-brutal-primary" style="margin-top: 10px; width: fit-content;">INSPECT CASE STUDY ➔</a>
+          </div>
+          <div class="photo-media">
+            <img src="images/Dunkin.png" alt="Dunkin' drive-thru kiosk screens: welcome, menu, and cold brew customization">
+          </div>
+        </article>
+      </div>
+
       <div class="koike-shadow-wrap">
         <article class="project-row project-koike">
           <div class="photo-media">
@@ -235,6 +255,20 @@
   </div>
 
   <!-- INTERACTION SCRIPTS -->
+  <script>
+    /* Home page: each Featured Work card is clickable and goes where its INSPECT CASE STUDY button goes.
+       The button itself stays the keyboard-focusable link. */
+    document.querySelectorAll('.projects-stack .project-row').forEach(card => {
+      const link = card.querySelector('.project-info a[href]');
+      if (!link) return;
+      card.classList.add('card-clickable');
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('a')) return;   // the button handles its own click
+        window.location.href = link.href;
+      });
+    });
+  </script>
+
   <script src="js/hover.js"></script>
 
   <script>

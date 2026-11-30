@@ -1593,7 +1593,8 @@ ol.bullet-list li::before {
 }
 
 /* Projects page: whole card is clickable (see script in projects.html) */
-.projects-grid .card-clickable {
+.projects-grid .card-clickable,
+.projects-stack .card-clickable {   /* home page Featured Work cards too */
   position: relative;
   top: 0;
   left: 0;
@@ -1603,7 +1604,8 @@ ol.bullet-list li::before {
 
 /* Same lift as the buttons. Uses top/left, not transform, so the Digital ID card's
    striped shadow (a z-index -1 ::before) stays behind the card instead of showing through it. */
-.projects-grid .card-clickable:hover { top: -2px; left: 2px; }
+.projects-grid .card-clickable:hover,
+.projects-stack .card-clickable:hover { top: -2px; left: 2px; }
 
 /* Projects page card footer: EXPLORE button on the left, plain-text tag at the bottom right */
 .projects-grid .card-footer {
@@ -1756,3 +1758,41 @@ ol.bullet-list li::before {
 @media (max-width: 700px) {
   .video-grid { grid-template-columns: 1fr; }
 }
+
+/* Home page Dunkin' card: same frame as the Nissha card (photo panel on the left, text on the right).
+   The kiosk image is wide, so it's shown whole on the kiosk's cream background instead of cropped. */
+.project-dunkin {
+  overflow: hidden;
+  padding: 0;
+  gap: 0;
+  min-height: 0;
+  box-shadow: none;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);   /* wider image column so the wide kiosk image can be full height */
+  align-items: center;
+}
+
+.project-dunkin .photo-media {
+  background: #F7F3EF;
+  min-height: 0;
+  height: auto;
+  aspect-ratio: 1772 / 876;   /* the panel is the image's own shape, so the whole image fills it top to bottom */
+  align-self: center;         /* don't stretch to the text column's height (that would bring back bands) */
+}
+
+.project-dunkin .photo-media > img {
+  object-fit: contain;        /* whole image, no cropping */
+}
+
+.project-dunkin .project-info {
+  justify-content: center;
+  padding: 30px 30px 30px 40px;   /* text is on the left now, so the larger padding is on the outer (left) edge */
+}
+
+@media (max-width: 900px) {
+  .project-dunkin { min-height: 0; grid-template-columns: 1fr; }
+  .project-dunkin .photo-media { height: auto; }
+  .project-dunkin .project-info { padding: 24px; }
+}
+
+/* Striped shadow on the bottom-left instead of bottom-right (matches the Digital ID card) */
+.koike-shadow-wrap.shadow-left::before { transform: translate(-18px, 18px); }
