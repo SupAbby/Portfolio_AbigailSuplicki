@@ -1796,3 +1796,39 @@ ol.bullet-list li::before {
 
 /* Striped shadow on the bottom-left instead of bottom-right (matches the Digital ID card) */
 .koike-shadow-wrap.shadow-left::before { transform: translate(-18px, 18px); }
+
+/* Home page Snakes card: reuses the Dunkin' card layout, with the panel sized to the snake render
+   (SNakesPNG3.png, 1108 x 825) */
+.project-snakes .photo-media {
+  aspect-ratio: 1108 / 825;
+  background: #141A10;      /* dark forest green, matching the render's background */
+}
+
+/* Snakes card: this image is less wide than the Dunkin' one, so give it a narrower column
+   (about 45% of the card) to keep the card from getting too tall */
+.project-snakes { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+
+@media (max-width: 900px) {
+  .project-snakes { grid-template-columns: 1fr; }
+}
+
+/* Digital ID card: its striped shadow now comes from the .koike-shadow-wrap around it (like the other
+   cards), so it stays put when the card lifts on hover. Turn off the card's own built-in shadow. */
+.koike-shadow-wrap > .project-showcase::before { display: none; }
+
+/* Scroll-in animation (see js/reveal.js): fade in and slide up the first time an item enters the view.
+   After it's shown, transform is cleared so the cards' hover lift and striped shadows behave as before. */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Projects page cards have no striped shadow. (It was normally hidden behind the page background,
+   but showed for a moment while a card faded in on scroll.) */
+.projects-grid > .koike-shadow-wrap::before { display: none; }
