@@ -1832,3 +1832,20 @@ ol.bullet-list li::before {
 /* Projects page cards have no striped shadow. (It was normally hidden behind the page background,
    but showed for a moment while a card faded in on scroll.) */
 .projects-grid > .koike-shadow-wrap::before { display: none; }
+
+/* Legibility: sentence-case Courier paragraphs (card descriptions, case study text,
+   intros, bullet lists) are larger, pure black, and get a hairline stroke so the
+   thin Courier strokes read darker. !important beats the few inline font sizes. */
+.project-desc,
+.project-showcase .project-desc,
+.cs-text,
+.hero-bio,
+.bullet-list li {
+  color: #000000 !important;
+  -webkit-text-stroke: 0.4px currentColor;
+}
+.project-showcase .project-desc { font-size: 1.05rem; line-height: 1.55; }
+.project-desc { font-size: 0.95rem; line-height: 1.5; }
+.cs-text { font-size: 1rem !important; }
+.hero-bio { font-size: 1rem; }
+.bullet-list li { font-size: 0.95rem; }
